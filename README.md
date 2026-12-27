@@ -2,7 +2,7 @@
 
 埼玉県の本庄サーキットを Assetto Corsa で走るための、自作のコースです。実際に走る前の練習に使えるように、コーナーの形・縁石・路面の高さを測って作りました。
 
-作者：bittermelon90
+作者：bittermelon90（X / Twitter：[@bittermelon93](https://x.com/bittermelon93)）
 
 **非公式の作品です。** 本庄サーキット、Kunos Simulazioni とは関係ありません。
 
@@ -61,7 +61,7 @@ Python のスクリプトだけで作り直せます。手順は [docs/BUILD.md]
 
 ## English
 
-By bittermelon90. Unofficial track for Assetto Corsa: Honjo Circuit (Saitama, Japan), 1.08 km, made for practising before driving the real course. Not affiliated with the circuit or Kunos Simulazioni.
+By bittermelon90 (X / Twitter: [@bittermelon93](https://x.com/bittermelon93)). Unofficial track for Assetto Corsa: Honjo Circuit (Saitama, Japan), 1.08 km, made for practising before driving the real course. Not affiliated with the circuit or Kunos Simulazioni.
 
 - **Install:** download `honjo_rebuilt_v1.0.0.zip` from *Releases* and drop it on Content Manager, or copy the `content` folder over your `assettocorsa` folder. Only the folder `content/tracks/honjo_rebuilt` is added, nothing is replaced. In the game: *Honjo Circuit (Rebuilt)*. CSP is optional.
 - **Track:** height from 1 m airborne laser data of the Geospatial Information Authority of Japan (GSI), steps and kerbs measured from onboard video, lines and kerbs matched to aerial photos (median lateral error 2.8 cm, 90 % within 13 cm). Grip is estimated. 12 pit boxes, AI works.
