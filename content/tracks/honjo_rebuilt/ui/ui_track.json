@@ -1,0 +1,22 @@
+{
+  "name": "Honjo Circuit (Rebuilt)",
+  "description": "本庄サーキット（埼玉県本庄市）の非公式コース。路面の高さは国土地理院の標高データと車載動画から、線と縁石の位置は空撮から測りました。グリップは推定です。 Unofficial Honjo Circuit (Saitama, Japan), made from GSI tiles (processed) and measurements. Grip is estimated.",
+  "tags": [
+    "circuit",
+    "Japan",
+    "minicircuit"
+  ],
+  "geotags": [
+    "36.170579",
+    "139.106325"
+  ],
+  "country": "Japan",
+  "city": "Honjo, Saitama",
+  "length": "1076 m",
+  "width": "12-15 m",
+  "pitboxes": "12",
+  "run": "clockwise",
+  "year": 2026,
+  "author": "bittermelon90",
+  "version": "1.0.0"
+}

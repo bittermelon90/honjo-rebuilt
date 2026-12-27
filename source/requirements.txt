@@ -1,0 +1,7 @@
+numpy>=2.0,<3
+Pillow>=10,<13
+scipy>=1.14,<2
+shapely>=2.0,<3
+pyproj>=3.7,<4
+triangle>=20230923
+opencv-python>=4.10

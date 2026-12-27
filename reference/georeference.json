@@ -1,0 +1,11 @@
+{
+  "center_lat": 36.170579,
+  "center_lon": 139.106325,
+  "zoom": 18,
+  "tile_x0": 232363,
+  "tile_y0": 102783,
+  "image_width": 1792,
+  "image_height": 1792,
+  "scale_m_per_pixel_at_center": 0.4820689163027126,
+  "pixel_coordinates": "x east, y south; exact inverse Web Mercator for geometry"
+}

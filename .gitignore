@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+# made by the scripts or taken from Releases (too big for git)
+content/tracks/honjo_rebuilt/honjo_rebuilt.kn5
+content/tracks/honjo_rebuilt/navigation.json
+source/textures/baked/
+source/textures/foliage_raw/
+source/textures/*.png
+source/scene/
+source/road_surface_fit.npz
+source/*.obj
+source/*.mtl
+source/*.blend*
+source/*.fbx
+source/*.glb
+source/centerline.*
+source/navigation/*.ai
+verification/
+# from the texture ZIP
+/README_honjo_source_textures.txt

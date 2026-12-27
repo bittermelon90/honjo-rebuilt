@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.dds binary
+*.npz binary
+*.ai binary
+*.ksanim binary
+*.knh binary
+*.kn5 binary

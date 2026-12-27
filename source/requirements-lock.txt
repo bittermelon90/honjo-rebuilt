@@ -1,0 +1,8 @@
+# Generation environment: Python 3.12.14 (Blender uses its own Python).
+numpy==2.3.5
+Pillow==12.3.0
+scipy==1.18.1
+shapely==2.2.0
+pyproj==3.8.0
+triangle==20250106
+opencv-python==5.1.0.95
