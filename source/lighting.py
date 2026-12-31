@@ -3,7 +3,7 @@
 """
 from pathlib import Path
 
-VERSION = '1.0.0'
+VERSION = '1.0.1'
 CSP_AMBIENT = 0.15
 CSP_DIFFUSE = 0.2166667
 

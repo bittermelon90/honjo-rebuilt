@@ -10,7 +10,7 @@ Windows 11、Python 3.12 で確かめています。看板の文字に Windows �
 python -m pip install -r source/requirements.txt
 ```
 
-[Releases](../../../releases) から `honjo_source_textures_v1.0.0.zip` をダウンロードして、このフォルダに重ねて展開します（`source/textures/baked/` に、草・木・地面・舗装の絵が入ります）。
+[Releases](../../../releases) から `honjo_source_textures_v1.0.1.zip` をダウンロードして、このフォルダに重ねて展開します（`source/textures/baked/` に、草・木・地面・舗装の絵が入ります）。
 
 ## 作る
 

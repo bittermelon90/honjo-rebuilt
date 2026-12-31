@@ -97,7 +97,7 @@ pit_path=LineString(pit_route)
 if not np.all(shapely.covers(g.ALL_PAVED,shapely.points(pit_route))):failures.append('Pit route has unpaved points')
 for spec,p,t in loaded:
     if not spec['name'].startswith('1WALL'): continue
-    relevant=component_footprints(p,t)
+    relevant=[LineString(q) for q in p[t][:,:2,:][:,:,[0,2]] if np.ptp(q,axis=0).max()>1e-6] if '_BAND' in spec['name'] else component_footprints(p,t)      # bands: upright faces, seen from above a line
     if not relevant:continue
     collision_parts.extend((spec['name'],part) for part in relevant)
     distance=np.asarray([path.distance(part) for part in relevant])
@@ -137,6 +137,8 @@ pit_sweep = {'checked_poses':len(swept_route),'car_length_m':4.5,'car_width_m':1
 
 surfaces=configparser.ConfigParser(); surfaces.read(TRACK/'data/surfaces.ini')
 keys=[surfaces[s]['KEY'] for s in surfaces.sections()]
+if 'WALL' in keys: failures.append('surfaces.ini lists WALL: walls would count as ground (cars are thrown up)')
+keys.append('WALL')      # known to the game itself
 for spec,_,_ in loaded:
     if spec['name'].startswith('1') and not any(spec['name'][1:].startswith(k) for k in keys):
         failures.append(spec['name']+': no surface definition')

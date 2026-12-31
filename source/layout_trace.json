@@ -1,6 +1,6 @@
 {
  "track_id": "honjo_rebuilt",
- "version": "1.0.0",
+ "version": "1.0.1",
  "reference": "GSI seamless orthophoto at z18, pixel coordinates in reference/gsi_orthophoto.png",
  "centerline": [
   [1106, 895],

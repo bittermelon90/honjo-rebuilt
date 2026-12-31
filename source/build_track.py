@@ -24,7 +24,7 @@ import object_textures
 import dds
 import roadside
 import props
-import road_cracks
+import colliders, road_cracks
 import kerb_geometry
 import final_area
 from paint_surface import PavedTriangles
@@ -540,7 +540,7 @@ for i in range(14 if g.TRACE.get('grid_boxes',True) else 0):
 
 def write_ini(name,text): (TRACK/'data'/name).write_text(text,encoding='utf-8')
 definitions=[('ROAD',0.98,1,0,0),('KERB',0.92,1,0,0.08),('GRASS',0.58,0,0,0.08),
-             ('PITLANE',0.97,1,1,0),('PADOCK_OUT',0.96,1,1,0),('WALL',0.90,0,0,0)]
+             ('PITLANE',0.97,1,1,0),('PADOCK_OUT',0.96,1,1,0)]      # never list WALL here: with an entry the walls count as ground to drive on, cars went through them or were thrown metres high (found 2026-12-31, tools/crash; no other track lists it)
 sections=[]
 for i,(key,friction,valid,pit,vibration) in enumerate(definitions):
     sections.append(f'[SURFACE_{i}]\nKEY={key}\nFRICTION={friction}\nDAMPING=0\nWAV=\nWAV_PITCH=0\nFF_EFFECT=NULL\nDIRT_ADDITIVE={1 if key=="GRASS" else 0}\nIS_VALID_TRACK={valid}\nBLACK_FLAG_TIME={5 if key=="GRASS" else 0}\nSIN_HEIGHT=0\nSIN_LENGTH=0\nIS_PITLANE={pit}\nVIBRATION_GAIN={vibration}\nVIBRATION_LENGTH=0.5\n')
@@ -597,6 +597,7 @@ for r_ in g.TRACE.get('kerb_ribs',[]):
 for (v_,t_,_),n_,m_ in zip(_R,('1KERB_RIBS','1KERB_RIBS_DARK'),('WHITE_PAINT','LINE_FAINT')):
     if v_: v_,t_=np.concatenate(v_),np.concatenate(t_); u_=np.unique(t_); i_=np.zeros(len(v_),int); i_[u_]=np.arange(len(u_)); add_mesh(n_,v_[u_],i_[t_],m_,ground=True,cast_shadows=False)
 print('crumbs',road_cracks.crumbs(g,ELEV,add_mesh),flush=True)
+print('colliders',colliders.build(g,ELEV,MESHES),flush=True)      # invisible bands round heaps of low things (2026-12-31)
 print('Writing KN5...',flush=True)
 print('cracks',road_cracks.build(g,ELEV,add_mesh),flush=True)      # last in the file: strips blended over the road are drawn after it
 kn5.write(TRACK/'honjo_rebuilt.kn5',MESHES,MARKERS,MATERIALS,TEXTURES)
@@ -605,7 +606,7 @@ scene={'materials':MATERIALS,'markers':MARKERS,'meshes':[],
        'datum_m':ELEV.datum,'source_origin':[g.LAT,g.LON]}
 for i,mesh in enumerate(MESHES):
     file=f'mesh_{i:03}.npz'; np.savez_compressed(SCENE/file,vertices=mesh['vertices'],triangles=mesh['triangles'],normals=mesh['normals'],uv=mesh['uv'])
-    scene['meshes'].append({'name':mesh['name'],'material':mesh['material'],'file':file,'cast_shadows':mesh['cast_shadows'],'lod_out':mesh['lod_out']})
+    scene['meshes'].append({'name':mesh['name'],'material':mesh['material'],'file':file,'cast_shadows':mesh['cast_shadows'],'lod_out':mesh['lod_out'],'render':mesh.get('render',True)})
 (SCENE/'scene.json').write_text(json.dumps(scene,indent=2),encoding='utf-8')
 
 # Interchange source with explicit metres; existing Honjo assets are absent.
@@ -613,7 +614,7 @@ with (g.SOURCE/'honjo_rebuilt.obj').open('w',encoding='utf-8') as obj:
     obj.write('# Original Honjo rebuild; metres; X east Y up Z south\nmtllib honjo_rebuilt.mtl\n')
     offset=1
     for mesh in MESHES:
-        if mesh['name'].startswith('VEG_'): continue          # plant cards stay in the kn5 and scene/ only
+        if mesh['name'].startswith(('VEG_','1WALL_BAND')): continue          # plant cards stay in the kn5 and scene/ only
         obj.write('o '+mesh['name']+'\nusemtl '+mesh['material']+'\n')
         for v in mesh['vertices']: obj.write('v '+' '.join(f'{x:.6f}' for x in v)+'\n')
         for v in mesh['uv']: obj.write('vt '+f'{v[0]:.6f} {1-v[1]:.6f}'+'\n')

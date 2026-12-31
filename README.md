@@ -15,7 +15,7 @@
 
 ## 入れ方
 
-1. 右側の **Releases** から `honjo_rebuilt_v1.0.0.zip` をダウンロードします。
+1. 右側の **Releases** から `honjo_rebuilt_v1.0.1.zip` をダウンロードします。
 2. Content Manager を使っている人は、ZIP をそのまま画面にドラッグして入れます。
    使っていない人は、ZIP の中の `content` フォルダを、Assetto Corsa のフォルダ（`steamapps/common/assettocorsa`）に重ねてコピーします。
 3. ゲームでは **Honjo Circuit (Rebuilt)** という名前で出ます。
@@ -55,7 +55,7 @@ Author: bittermelon90 (X / Twitter: [@bittermelon93](https://x.com/bittermelon93
 
 ### Install
 
-1. Download `honjo_rebuilt_v1.0.0.zip` from **Releases** on the right.
+1. Download `honjo_rebuilt_v1.0.1.zip` from **Releases** on the right.
 2. With Content Manager, drag the ZIP onto its window.
    Without it, copy the `content` folder in the ZIP over your Assetto Corsa folder (`steamapps/common/assettocorsa`).
 3. In the game it appears as **Honjo Circuit (Rebuilt)**.

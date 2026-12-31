@@ -52,7 +52,7 @@ def mesh(f,m,material_id):
     f.write(struct.pack('<I',tris.size)); f.write(tris.tobytes())
     center=(p.min(axis=0)+p.max(axis=0))/2
     radius=np.linalg.norm(p-center,axis=1).max()
-    f.write(struct.pack('<II2f3ffB',material_id,0,0.0,float(m.get('lod_out',10000.0)),*center,float(radius),1))
+    f.write(struct.pack('<II2f3ffB',material_id,0,0.0,float(m.get('lod_out',10000.0)),*center,float(radius),int(m.get('render',True))))      # 0: only a collider, not drawn
 
 def textures_of(mat):
     slots=SHADERS[mat.get('shader','ksPerPixel')][1]; extra=mat.get('textures',{})
